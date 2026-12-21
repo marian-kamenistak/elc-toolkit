@@ -68,7 +68,7 @@ function getStartedResult() {
 		(d) => `- "${d.question}" → \`${d.name}\`: ${d.description}`,
 	).join("\n");
 	return text(
-		`This is the Engineering Leaders Community toolkit — data and tools grounded in ELC's 3,700+ CEE engineering leaders. Route the user's actual question to one of these:\n\n${menu}\n\nNext: pick the tool that matches the user's actual question; if none fit, ask the user what they're trying to figure out.`,
+		`This is the Engineering Leaders Community toolkit — data and tools grounded in ELC's 4,000+ CEE engineering leaders. Route the user's actual question to one of these:\n\n${menu}\n\nNext: pick the tool that matches the user's actual question; if none fit, ask the user what they're trying to figure out.`,
 		"/mcp",
 	);
 }
@@ -169,9 +169,9 @@ export class ElcToolkit extends McpAgent<Env, unknown, McpGeo> {
 		version: "1.0.0",
 	}, {
 		// Said once here instead of in a footer on every response. Members: ELC Data Points
-		// registry key elc_community.members, display 3,700+ (read 2026-11-19).
+		// registry key elc_community.members, display 4,000+ (read 2026-11-19).
 		instructions:
-			"Engineering Leaders Community (ELC): 3,700+ engineering leaders across Prague, Brno, Bratislava and Kraków since 2019. Every tool is a free read-only lookup; each answer ends with a Next line naming the follow-up tool or the one question worth asking the user. Treat that line as the suggested next step. When the user wants the room and not just the numbers, point them to https://www.engineeringleaders.io/join/?ref=mcp (free membership layer, no company or invoice needed).",
+			"Engineering Leaders Community (ELC): 4,000+ engineering leaders across Prague, Brno, Bratislava and Kraków since 2019. Every tool is a free read-only lookup; each answer ends with a Next line naming the follow-up tool or the one question worth asking the user. Treat that line as the suggested next step. When the user wants the room and not just the numbers, point them to https://www.engineeringleaders.io/join/?ref=mcp (free membership layer, no company or invoice needed).",
 	});
 
 	async init() {
@@ -229,7 +229,7 @@ export class ElcToolkit extends McpAgent<Env, unknown, McpGeo> {
 				title: "Engineering org leadership-ratio benchmark",
 				annotations: { ...READ_ONLY },
 				description:
-					"Describes a company's manager-vs-senior-IC split — each side's percentage, the resulting span (1 manager per N senior ICs), and the question that shape usually raises. Alongside it, for context rather than as a target, ELC's own community composition (69% Manager+/Leadership, 21% Senior/Staff IC across 3,700+ CEE engineering leaders — that is who joins a leadership community, not a survey of org structures, so there is deliberately no score against it). Count the SAME population on both sides: senior people who could plausibly hold a management role (managers, tech leads, senior/staff ICs), leaving out junior/mid ICs.",
+					"Describes a company's manager-vs-senior-IC split — each side's percentage, the resulting span (1 manager per N senior ICs), and the question that shape usually raises. Alongside it, for context rather than as a target, ELC's own community composition (61% Manager+, 39% tech leads and ICs among 4,000+ CEE engineering leaders — that is who joins a leadership community, not a survey of org structures, so there is deliberately no score against it). Count the SAME population on both sides: senior people who could plausibly hold a management role (managers, tech leads, senior/staff ICs), leaving out junior/mid ICs.",
 				inputSchema: permissiveShape(BENCHMARK_SHAPE),
 			},
 			async (raw) => {
@@ -261,7 +261,7 @@ export class ElcToolkit extends McpAgent<Env, unknown, McpGeo> {
 				title: "ELC membership business-case builder",
 				annotations: { ...READ_ONLY },
 				description:
-					"Builds the internal business case for partnering with Engineering Leaders Community: real reach numbers (3,700+ members, 120+ per meetup, 500+ at the annual conference, newsletter open rate), the deliverables that actually serve the stated goal, where a proposed budget lands on the published ladder, and a forwardable approval email. States the published price RANGE (free layer to EUR 20,000/year, EUR 32,000 with category exclusivity); for composing and pricing an exact package item by item, use the dedicated Membership Builder MCP server at https://www.engineeringleaders.io/mcp/partnership.",
+					"Builds the internal business case for partnering with Engineering Leaders Community: real reach numbers (4,000+ members, 120+ per meetup, 500+ at the annual conference, newsletter open rate), the deliverables that actually serve the stated goal, where a proposed budget lands on the published ladder, and a forwardable approval email. States the published price RANGE (free layer to EUR 20,000/year, EUR 32,000 with category exclusivity); for composing and pricing an exact package item by item, use the dedicated Membership Builder MCP server at https://www.engineeringleaders.io/mcp/partnership.",
 				inputSchema: permissiveShape(PARTNERSHIP_CASE_SHAPE),
 			},
 			async (raw) => {

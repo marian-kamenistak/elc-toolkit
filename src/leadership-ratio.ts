@@ -50,7 +50,7 @@ const SMALL_SAMPLE = 10;
  * does not total 100, that the denominator is a floor and self-selected, and that no comparison
  * is computed. Anything less and the reader does the invalid arithmetic the tool declined to do.
  */
-const ELC_COMPOSITION_NOTE = `Not a benchmark, and deliberately not compared against: ${LEADERSHIP_RATIO_BENCHMARK.headline} Those two shares are of ELC's whole member base and total 90, not 100 — the rest hold roles in neither band — whereas your two counts above are normalised across only each other. Different denominators, so the two sets of percentages cannot be subtracted or ranked. ${LEADERSHIP_RATIO_BENCHMARK.note} ${LEADERSHIP_RATIO_BENCHMARK.source} It is a floor ("${ELC_FACTS.membersLabel}"), self-reported, and self-selected — people who join a community for engineering leaders.`;
+const ELC_COMPOSITION_NOTE = `Not a benchmark, and deliberately not compared against: ${LEADERSHIP_RATIO_BENCHMARK.headline} Those two shares cover every member with an engineering title, junior and mid ICs included, whereas your two counts above cover only senior people. Different populations, so the two sets of percentages cannot be subtracted or ranked. ${LEADERSHIP_RATIO_BENCHMARK.note} ${LEADERSHIP_RATIO_BENCHMARK.source} It is a floor ("${ELC_FACTS.membersLabel}"), self-reported, and self-selected — people who join a community for engineering leaders.`;
 
 export function benchmarkLeadershipRatio(
 	input: LeadershipRatioInput,

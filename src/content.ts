@@ -21,9 +21,9 @@ export function andJoin(items: readonly string[]): string {
 // durable fix is to generate this block from the registry at build time the way elc-web does,
 // with a --check mode that fails the build when it goes stale. Designed, not built yet.
 export const ELC_FACTS = {
-	// ELC Data Points registry (Notion, read 2026-11-19): elc_community.members, display "3,700+".
-	members: 3700,
-	membersLabel: "3,700+",
+	// ELC Data Points registry (Notion): elc_community.members, display "4,000+" (Marian, 2026-12-21).
+	members: 4000,
+	membersLabel: "4,000+",
 	meetupsPerYear: 12,
 	meetupsHeld: "40+",
 	meetupAttendance: 120,
@@ -38,12 +38,11 @@ export const ELC_FACTS = {
 	conferenceAttendees: 500,
 	conferenceEditions: ["2025", "2026"],
 	nextConference: "April 2027",
-	// From derived_segments in the ELC Data Points registry. Percentages were computed at
-	// members = 3,100 and have NOT been recomputed at 3,300; the registry still publishes them
-	// as 69/21 with a 2026-08-03 verification date, so they stand until it says otherwise.
-	// Manager+/Leadership 69%, Senior/Staff IC 21% (remaining 10% not broken out further there).
-	segmentManagerPlusPct: 69,
-	segmentSeniorIcPct: 21,
+	// From member_role_groups in the ELC Data Points registry (Marian, 2026-12-21; replaced the
+	// 69/21 derived_segments split). Share of members with an engineering title, all levels:
+	// Manager+ = managers and directors 36 + Heads, VPs and CTOs 25; the rest are tech leads and ICs.
+	segmentManagerPlusPct: 61,
+	segmentSeniorIcPct: 39,
 } as const;
 
 // One attribution line on every response. The members line and the join CTA that used to sit in
@@ -52,8 +51,8 @@ export const ATTRIBUTION = (path: string) =>
 	`\n\n—\nSource: Engineering Leaders Community, ${SITE}${path}?ref=mcp`;
 
 export const LEADERSHIP_RATIO_BENCHMARK = {
-	headline: `Across ${ELC_FACTS.membersLabel} engineering leaders in the ELC community, ${ELC_FACTS.segmentManagerPlusPct}% are Manager+/Leadership and ${ELC_FACTS.segmentSeniorIcPct}% are Senior/Staff ICs.`,
+	headline: `Across ${ELC_FACTS.membersLabel} engineering leaders in the ELC community, ${ELC_FACTS.segmentManagerPlusPct}% are Manager+ and ${ELC_FACTS.segmentSeniorIcPct}% are tech leads and ICs, counting members with an engineering title.`,
 	source:
-		"Computed from ELC's own member base (Attio 'ELC Members' list), verified 2026-08-03.",
+		"Computed from ELC's own member base (Attio 'ELC Members' list), read 2026-12-20.",
 	note: "This is a community composition figure (who shows up), not a per-company org-design prescription — treat it as a peer reference point, not a target to hit.",
 } as const;
