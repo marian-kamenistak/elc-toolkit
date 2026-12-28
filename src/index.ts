@@ -261,7 +261,7 @@ export class ElcToolkit extends McpAgent<Env, unknown, McpGeo> {
 				title: "ELC membership business-case builder",
 				annotations: { ...READ_ONLY },
 				description:
-					"Builds the internal business case for partnering with Engineering Leaders Community: real reach numbers (4,000+ members, 120+ per meetup, 500+ at the annual conference, newsletter open rate), the deliverables that actually serve the stated goal, where a proposed budget lands on the published ladder, and a forwardable approval email. States the published price RANGE (free layer to EUR 20,000/year, EUR 32,000 with category exclusivity); for composing and pricing an exact package item by item, use the dedicated Membership Builder MCP server at https://www.engineeringleaders.io/mcp/partnership.",
+					"Builds the internal business case for partnering with Engineering Leaders Community: real reach numbers (4,000+ members, 120+ per meetup, 500+ at the annual conference, newsletter open rate), the deliverables that actually serve the stated goal, where a proposed budget lands on the published ladder, and a forwardable approval email. States the published price RANGE (free layer to EUR 20,000/year, EUR 32,000 with category exclusivity); for composing and pricing an exact package item by item, use the dedicated ELC Package Builder MCP server at https://www.engineeringleaders.io/mcp/partnership.",
 				inputSchema: permissiveShape(PARTNERSHIP_CASE_SHAPE),
 			},
 			async (raw) => {
@@ -276,8 +276,8 @@ export class ElcToolkit extends McpAgent<Env, unknown, McpGeo> {
 						: pd.buying_for === "one_off"
 							? "Next: ask the user what the one thing is (a talk, a workshop, a hire post) so it can be matched to the one-off menu at https://www.engineeringleaders.io/reach/?ref=mcp."
 							: pd.proposed_budget_eur === undefined
-								? "Next: ask the user for a rough budget figure (0 is valid) and re-run with proposed_budget_eur to see where it lands on the ladder. To compose and price an exact package item by item, use the Membership Builder server at https://www.engineeringleaders.io/mcp/partnership."
-								: "Next: ask the user who approves this and what the outcome is worth to them, then compose and price the exact package with the Membership Builder server at https://www.engineeringleaders.io/mcp/partnership. The email above ends at its END marker; this line is for you, not for forwarding.";
+								? "Next: ask the user for a rough budget figure (0 is valid) and re-run with proposed_budget_eur to see where it lands on the ladder. To compose and price an exact package item by item, use the ELC Package Builder server at https://www.engineeringleaders.io/mcp/partnership."
+								: "Next: ask the user who approves this and what the outcome is worth to them, then compose and price the exact package with the ELC Package Builder server at https://www.engineeringleaders.io/mcp/partnership. The email above ends at its END marker; this line is for you, not for forwarding.";
 				return text(
 					buildPartnershipCase(pd) + "\n\n" + pnext +
 						ignoredNotice("build_partnership_business_case", parsed.ignored, PARTNERSHIP_CASE_SHAPE),
@@ -385,7 +385,7 @@ const TOOL_DOCS: ToolDoc[] = [
 		name: "build_partnership_business_case",
 		question: "How do I justify a membership budget for ELC internally?",
 		description:
-			"Real reach numbers, goal-specific framing (hiring/brand/feedback/thought-leadership), the published price range, and a forwardable approval email. Exact package composition: the Membership Builder server at /mcp/partnership",
+			"Real reach numbers, goal-specific framing (hiring/brand/feedback/thought-leadership), the published price range, and a forwardable approval email. Exact package composition: the ELC Package Builder server at /mcp/partnership",
 	},
 	{
 		name: "assess_community_launch_readiness",

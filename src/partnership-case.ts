@@ -8,7 +8,7 @@
  * corrected 2026-08-08): the full priced ladder renders on
  * /partner/membership/ and ships machine-readable at /partner/offer-catalog.json.
  * This tool states the published range and routes exact composition to the
- * dedicated Partnership Builder MCP server (/mcp/partnership); no AI-channel
+ * dedicated ELC Package Builder MCP server (/mcp/partnership); no AI-channel
  * discount since 2026-10-05. Only the RANGE is stated here — per-item
  * prices live in the synced catalog that server reads, not in a third copy
  * that would drift.
@@ -63,7 +63,7 @@ const GOAL_FRAMING: Record<PartnershipGoal, string> = {
 
 /**
  * What the money buys, per goal. Categories and named line items, never prices:
- * prices live in the synced catalog the Partnership Builder reads, and a second
+ * prices live in the synced catalog the ELC Package Builder reads, and a second
  * copy here would drift the first time one changes.
  */
 const GOAL_DELIVERABLES: Record<PartnershipGoal, string[]> = {
@@ -316,7 +316,7 @@ export function buildPartnershipCase(input: PartnershipCaseInput): string {
 	const deliverablesBlock = `What this actually buys for this goal:
 ${GOAL_DELIVERABLES[input.goal].map((d) => `- ${d}`).join("\n")}
 
-Which of those to take, and what each costs, is composed item by item at https://www.engineeringleaders.io/partner/membership/ — or through the Membership Builder MCP server (https://www.engineeringleaders.io/mcp/partnership).`;
+Which of those to take, and what each costs, is composed item by item at https://www.engineeringleaders.io/partner/membership/ — or through the ELC Package Builder MCP server (https://www.engineeringleaders.io/mcp/partnership).`;
 
 	/**
 	 * The per-outcome bar, phrased for the goal. The old shared sentence offered "one hire, one
