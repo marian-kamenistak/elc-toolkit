@@ -21,9 +21,9 @@ export function andJoin(items: readonly string[]): string {
 // durable fix is to generate this block from the registry at build time the way elc-web does,
 // with a --check mode that fails the build when it goes stale. Designed, not built yet.
 export const ELC_FACTS = {
-	// ELC Data Points registry (Notion): elc_community.members, display "4,000+" (Marian, 2026-12-21).
-	members: 4000,
-	membersLabel: "4,000+",
+	// ELC Data Points registry (Notion): elc_community.members, display "3,979" (Marian, 2026-12-29).
+	members: 3979,
+	membersLabel: "3,979",
 	meetupsPerYear: 12,
 	meetupsHeld: "40+",
 	meetupAttendance: 120,
