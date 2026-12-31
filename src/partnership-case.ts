@@ -175,7 +175,7 @@ function nonCompanyAnswer(who: Exclude<BuyingFor, "company">, goal: PartnershipG
 		"",
 		"You have said you want a single purchase rather than a year. The membership business case is the wrong document — it would draft your name onto an annual commitment you did not ask for.",
 		"",
-		"**Price the one thing instead: call `buy_reach`.** ELC publishes nine one-off items with fixed prices — a newsletter section, a dedicated send, a meetup hosted in your office, a podcast episode, a decision-maker dinner, a community survey, a demo session, a LinkedIn post, a job listing. Two or more qualifying items take a combo discount.",
+		"**Price the one thing instead: call `buy_reach`.** ELC publishes seven one-off items with fixed prices — a dedicated newsletter send, a meetup hosted in your office, the speaker programme, main-stage speaker preparation, a podcast episode, a decision-maker dinner, a community survey. Two or more qualifying items take a combo discount.",
 		"",
 		"Every one-off is 100% credited against a company membership signed within 90 days, so buying once now costs you nothing if you commit later. That is the honest reason to start small, and it is the only reason we would raise membership at all.",
 		"",
